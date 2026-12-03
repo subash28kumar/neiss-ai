@@ -133,14 +133,12 @@ def main() -> Path:
 
     c.setFillColor(HexColor(B.INK)); c.setFont("Sans-Bold", 10.5)
     c.drawString(m, y, f"Who is injured and how ({y0}–{y1} combined)"); y -= 15
-    o65 = (age[(y22, "65+")]["est"], age[(y1, "65+")]["est"])
     y = B.bullets(c, m, y, [
         f"Mostly men: about {male['share']}% of injured riders were male (95% CI {male['ci_low']}–{male['ci_high']}%).",
         f"Head and face: about {head['share']}% of visits included an injury to the head or face (95% CI {head['ci_low']}–{head['ci_high']}%).",
         f"Broken bones: about {frac['share']}% of visits included a fracture (95% CI {frac['ci_low']}–{frac['ci_high']}%).",
         f"Hospital stays: about {h_eb['share']}% of e-bike visits (95% CI {h_eb['ci_low']}–{h_eb['ci_high']}%) ended in a hospital stay "
         f"(admitted, transferred or held; the rare deaths in the ED included); for bicycle injuries the share was {h_bi['share']}% (95% CI {h_bi['ci_low']}–{h_bi['ci_high']}%).",
-        f"Older riders: visits among adults 65 and older rose from about {B.fmt(o65[0])} in {y22} to {B.fmt(o65[1])} in {y1}.",
     ], W - 2 * m, size=8.4) - 6
 
     c.setFillColor(HexColor(B.ACCENT_SOFT)); box_top = y
