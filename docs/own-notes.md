@@ -1,5 +1,7 @@
 # Run NEISS-AI on your own injury notes
 
+*Updated December 2026.*
+
 This guide is for health departments, hospitals and research teams that hold their own emergency
 department records and want to sort bike and scooter injuries the way NEISS-AI does:
 e-bike, e-scooter, bicycle, kick scooter, hoverboard, skateboard or moped.
