@@ -13,6 +13,8 @@ REQUIRED = [
     "Marco Dozza, Chalmers University of Technology",  # outside reviewer, permission Dec 1, 2026
     'id="used"',  # "Where NEISS-AI has been used" section
     'data-goatcounter-click="star-on-github"',  # Star link in footer
+    "path:'download-'+m[1]",  # counts PDF/CSV/Excel/citation-file downloads
+    "Get the 2026 numbers first",  # sign-up next to the fact sheets
 ]
 
 
