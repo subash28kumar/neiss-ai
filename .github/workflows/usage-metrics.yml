@@ -1,0 +1,52 @@
+# Saves NEISS-AI usage numbers every Monday (GitHub stars/forks/traffic, PyPI downloads,
+# Zenodo views/downloads, website visits) to metrics/usage_history.csv, building a permanent history.
+# GitHub keeps traffic numbers for only 14 days, so this weekly save is what preserves them.
+# Optional repository secrets: TRAFFIC_TOKEN (GitHub traffic) and GOATCOUNTER_TOKEN (website visits);
+# without them those parts are skipped and the rest still runs.
+# Pushing to a branch named usage-metrics-test runs a dry run (fetch and print only).
+name: Usage metrics
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"
+  workflow_dispatch:
+  push:
+    branches: [usage-metrics-test]
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Dry run (test branch only)
+        if: github.event_name == 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python scripts/collect_usage.py --dry-run
+
+      - name: Collect and save
+        if: github.event_name != 'push'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: |
+          python scripts/collect_usage.py
+          git config user.name "neissai-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add metrics/usage_history.csv
+          if git diff --cached --quiet; then
+            echo "Nothing new."
+          else
+            git commit -m "Usage metrics $(date -u +%F)"
+            git push
+          fi
