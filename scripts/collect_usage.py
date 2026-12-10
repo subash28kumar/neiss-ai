@@ -21,6 +21,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -43,8 +44,15 @@ def fetch_json(url: str, token: str | None = None, timeout: int = 30):
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            if exc.code == 429 and attempt < 2:  # rate limited (e.g. pypistats): wait and retry
+                time.sleep(30 * (attempt + 1))
+                continue
+            raise
 
 
 def github(fetch=fetch_json, env=os.environ):
