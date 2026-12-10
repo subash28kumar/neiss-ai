@@ -19,7 +19,7 @@ FAKE = {
         {"category": "without_mirrors", "date": "2026-12-02", "downloads": 5}]},
 }
 for rec in cu.ZENODO_RECORDS.values():
-    FAKE[f"https://zenodo.org/api/records/{rec}"] = {"stats": {"version_unique_views": 100, "version_unique_downloads": 20}}
+    FAKE[f"https://zenodo.org/api/records/{rec}"] = {"stats": {"unique_views": 100, "unique_downloads": 20, "version_unique_views": 12, "version_unique_downloads": 1}}
 
 
 def fake_fetch(url, token=None, timeout=30):
@@ -37,7 +37,7 @@ def test_collect_all_sources():
     assert failed == []
     assert d[("github", "stars")] == 3 and d[("github", "unique_visitors_14d")] == 5
     assert d[("pypi", "downloads_last_week")] == 7 and d[("pypi", "downloads_last_180d_no_mirrors")] == 15
-    assert d[("zenodo", "software_views")] == 100
+    assert d[("zenodo", "software_views_all_versions")] == 100
     assert d[("website", "visits_since_2026-10-01")] == 900 and d[("website", "visits_last_7d")] == 40
 
 

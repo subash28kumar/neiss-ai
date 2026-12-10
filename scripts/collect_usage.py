@@ -29,9 +29,6 @@ REPO = "subash28kumar/neiss-ai"
 PYPI_PACKAGE = "neissai"
 ZENODO_RECORDS = {
     "software": "23306744",       # NEISS-AI software, all versions (concept record)
-    "software_v23550272": "23550272",
-    "software_v23306745": "23306745",
-    "software_v23354066": "23354066",
     "device_labels": "23550382",  # NEISS-AI device labels dataset
     "robotaxi_dataset": "23461616",
 }
@@ -83,9 +80,10 @@ def zenodo(fetch=fetch_json, env=os.environ):
     rows = []
     for name, rec in ZENODO_RECORDS.items():
         stats = fetch(f"https://zenodo.org/api/records/{rec}")["stats"]
-        # version_* = all versions combined; fall back to this version if absent
-        rows += [("zenodo", f"{name}_views", stats.get("version_unique_views", stats.get("unique_views"))) , ("zenodo", f"{name}_this_version_views", stats.get("unique_views")),
-                 ("zenodo", f"{name}_downloads", stats.get("version_unique_downloads", stats.get("unique_downloads")))]
+        # Zenodo's legacy stats: unique_* = all versions combined; version_unique_* = this version only
+        # (checked Dec 10, 2026: every software version reports the same unique_views, 109)
+        rows += [("zenodo", f"{name}_views_all_versions", stats["unique_views"]),
+                 ("zenodo", f"{name}_downloads_all_versions", stats["unique_downloads"])]
     return rows
 
 
