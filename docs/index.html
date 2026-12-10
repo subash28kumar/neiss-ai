@@ -665,6 +665,7 @@ neissai classify "14YOM FELL OFF HIS ELECTRIC BIKE GOING 20MPH"</code></pre>
     <ul>
       <li><a href="NEISS-AI_FactSheet1_Ebike_Injuries_US_2019-2025.pdf">E-bike injuries in the United States, 2019&ndash;2025</a> (PDF, rebuilt with every data update)</li>
     </ul>
+    <p class="desc"><b>Want the 2026 numbers as soon as they are out?</b> Get the full data pack in Excel and a short note when new data arrives. <a class="btn" href="#" data-packform hidden>Get the 2026 numbers first</a></p>
   </section>
   <section class="card" id="cite">
     <h2>Cite this tool</h2>
@@ -5002,6 +5003,18 @@ const PACK_FORM='https://docs.google.com/forms/d/e/1FAIpQLSf89w13Auhd_B3DOoOQara
   document.querySelectorAll('a[data-packform]').forEach(a=>{a.href=PACK_FORM;a.target='_blank';a.rel='noopener';a.hidden=false;
     a.addEventListener('click',()=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'datapack-form',title:'Data pack form',event:true});}catch(e){}});});
   const c=document.getElementById('datapack'); if(c) c.hidden=false;})();
+/* ---------- count file downloads (PDF, CSV, Excel, citation files) ----------
+   One counter for every download link on the page. State briefs and "compare your state"
+   Excel files already have their own counters, so they are skipped here to avoid double counting. */
+document.addEventListener('click',e=>{
+  const a=e.target&&e.target.closest?e.target.closest('a[href]'):null; if(!a) return;
+  const raw=a.getAttribute('href')||''; if(/^(blob:|data:|#|mailto:)/i.test(raw)) return;
+  let u; try{u=new URL(a.href,location.href);}catch(err){return;}
+  const ours=u.origin===location.origin||u.href.indexOf('https://github.com/subash28kumar/neiss-ai/')===0;
+  if(!ours||/\/(briefs|benchmarks)\//.test(u.pathname)) return;
+  const m=u.pathname.match(/([^\/]+\.(pdf|csv|xlsx|bib|ris|json|zip))$/i); if(!m) return;
+  try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'download-'+m[1],title:'Download: '+m[1],event:true});}catch(err){}
+},true);
 
 /* ---------- custom analysis requests ---------- */
 const REQ_TO='nivi05subhash@gmail.com';
