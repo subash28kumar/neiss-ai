@@ -65,3 +65,19 @@ def test_append_writes_header_once(tmp_path):
     cu.append([("github", "stars", 1)], "2026-12-21", p)
     rows = list(csv.reader(p.open()))
     assert rows[0] == cu.HEADER and len(rows) == 3 and rows[2] == ["2026-12-21", "github", "stars", "1"]
+
+
+def test_http_error_shows_service_message_not_token(monkeypatch):
+    import io
+
+    def fake_urlopen(req, timeout=30):
+        raise urllib.error.HTTPError(req.full_url, 404, "Not Found", {}, io.BytesIO(b'{"error":"not found"}'))
+    monkeypatch.setattr(cu.urllib.request, "urlopen", fake_urlopen)
+    try:
+        cu.fetch_json("https://example.goatcounter.com/api/v0/stats/total?start=2026-10-01", token="secret-token")
+    except urllib.error.URLError as exc:
+        msg = str(exc)
+        assert "HTTP 404" in msg and '"error":"not found"' in msg
+        assert "secret-token" not in msg and "start=" not in msg
+    else:
+        raise AssertionError("expected URLError")

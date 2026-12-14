@@ -10,6 +10,11 @@ on:
   schedule:
     - cron: "17 13 * * 1"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test only: fetch and print, do not save"
+        type: boolean
+        default: false
   push:
     branches: [usage-metrics-test]
 
@@ -25,8 +30,8 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Dry run (test branch only)
-        if: github.event_name == 'push'
+      - name: Dry run (test branch, or manual run with dry_run ticked)
+        if: github.event_name == 'push' || inputs.dry_run
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
@@ -34,7 +39,7 @@ jobs:
         run: python scripts/collect_usage.py --dry-run
 
       - name: Collect and save
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.dry_run
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}

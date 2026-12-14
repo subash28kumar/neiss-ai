@@ -52,7 +52,13 @@ def fetch_json(url: str, token: str | None = None, timeout: int = 30):
             if exc.code == 429 and attempt < 2:  # rate limited (e.g. pypistats): wait and retry
                 time.sleep(30 * (attempt + 1))
                 continue
-            raise
+            # Add the service's own error message (never the token) so a failure explains itself.
+            try:
+                body = exc.read().decode("utf-8", "replace").strip()[:300]
+            except Exception:
+                body = ""
+            path = url.split("?")[0]
+            raise urllib.error.URLError(f"HTTP {exc.code} from {path}: {body or exc.reason}") from exc
 
 
 def github(fetch=fetch_json, env=os.environ):
