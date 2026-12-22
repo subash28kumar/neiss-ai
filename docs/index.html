@@ -271,7 +271,7 @@ a.btn{text-decoration:none;display:inline-block}
   <p class="kicker">NEISS-AI · open injury tracker</p>
   <h1>E-bike and e-scooter injuries in the United States, <span style="white-space:nowrap">2019–2025</span></h1>
   <p class="lede">How many people in the US go to the emergency room after e-bike and e-scooter crashes, year by year. The numbers come from CPSC's NEISS hospital data. Before 2024, e-bikes and mopeds shared one product code, so NEISS-AI reads each injury note to tell them apart.</p>
-  <p class="meta">Data: CPSC NEISS 2019–2025 · Updated <span id="updated"></span> · Free and open source: <a href="https://github.com/subash28kumar/neiss-ai">github.com/subash28kumar/neiss-ai</a> · <a href="#about" data-goto="cite">Cite this tool</a> · <a href="#accuracy">How accurate it is</a> · <a href="#reads">How it reads a story</a> · <a href="press.html">For journalists</a> · <a href="#about" data-goto="custom">Request a free custom analysis</a> · <a href="#about" data-goto="feedback">Share how you use it</a><br>An independent project, not affiliated with or endorsed by CPSC.</p>
+  <p class="meta">Data: CPSC NEISS 2019–2025 · Updated <span id="updated"></span> · Free and open source: <a href="https://github.com/subash28kumar/neiss-ai">github.com/subash28kumar/neiss-ai</a> · <a href="#about" data-goto="cite">Cite this tool</a> · <a href="#accuracy">How accurate it is</a> · <a href="#reads">How it reads a story</a> · <a href="press.html">For journalists</a> · <a href="api.html">Data API</a> · <a href="#about" data-goto="custom">Request a free custom analysis</a> · <a href="#about" data-goto="feedback">Share how you use it</a><br>An independent project, not affiliated with or endorsed by CPSC.</p>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="Sections">
@@ -721,6 +721,16 @@ neissai classify "14YOM FELL OFF HIS ELECTRIC BIKE GOING 20MPH"</code></pre>
 
 <script>
 const DATA = {
+ "citation": {
+  "text": "Source: NEISS-AI (Kumar, 2026), DOI 10.5281/zenodo.23306744",
+  "full": "Kumar S. NEISS-AI: AI-assisted national injury estimates from NEISS emergency department narratives. Version 1.7.2. 2026. doi:10.5281/zenodo.23306744",
+  "doi": "https://doi.org/10.5281/zenodo.23306744",
+  "url": "https://subash28kumar.github.io/neiss-ai/",
+  "code": "https://github.com/subash28kumar/neiss-ai",
+  "license": "MIT",
+  "data_source": "US Consumer Product Safety Commission, National Electronic Injury Surveillance System (NEISS)",
+  "note": "Please keep this source line with any numbers you share."
+ },
  "updated": "2026-11-22",
  "source": "CPSC NEISS annual files 2019-2025",
  "version": "1.7.2",

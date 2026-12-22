@@ -282,7 +282,7 @@ def main() -> None:
 Injury numbers are estimates from national NEISS emergency department data and each state's population by age.</p>
 <ul>{items}</ul><p><a class="btn" href="../#state">Open the interactive map</a></p></main></body></html>
 """, encoding="utf-8")
-    urls = [SITE, f"{SITE}states/", f"{SITE}press.html"] + [f"{SITE}states/{slug(names[a])}.html" for a in sorted(S["states"], key=lambda a: names[a])]
+    urls = [SITE, f"{SITE}states/", f"{SITE}press.html", f"{SITE}api.html"] + [f"{SITE}states/{slug(names[a])}.html" for a in sorted(S["states"], key=lambda a: names[a])]
     sm = "".join(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>\n" for u in urls)
     (DOCS / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n', encoding="utf-8")
     print(f"wrote {len(S['states'])} state pages, states/index.html and sitemap.xml ({len(urls)} URLs)")

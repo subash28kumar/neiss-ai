@@ -129,6 +129,15 @@ try:
     print("Data pack written:", _mod.build())
 except Exception as exc:  # pragma: no cover - keep the main refresh working
     print(f"::warning::Data pack not updated: {exc}")
+# Citation block in every published NEISS-AI data file, so the source line travels with the numbers.
+try:
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location("stamp_citation", ROOT / "scripts" / "stamp_citation.py")
+    _mod = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    print("Citation added to:", ", ".join(_mod.stamp()) or "nothing")
+except Exception as exc:  # pragma: no cover - keep the main refresh working
+    print(f"::warning::Citation not added to data files: {exc}")
 html = (docs / "template.html").read_text().replace("/*DATA*/null", (docs / "data.json").read_text())
 (docs / "index.html").write_text(html)
 print(f"Site data updated for {min(available)}-{max(available)}: {info['records']:,} records.")

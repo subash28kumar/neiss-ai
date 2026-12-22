@@ -2,6 +2,11 @@
 
 All notable changes to NEISS-AI are listed here.
 
+## Data API page and citation in every data file — 2026-12-22
+
+- New page `docs/api.html` ("Data API"): lists the open data files with plain-English descriptions and examples for Python, R, Excel and the command line. Linked from the main page, the journalists page and the sitemap.
+- Every published NEISS-AI data file (`data.json`, `records.json`, `explain.json`, `forecast.json`, `state_estimates.json`, `hazards/summary.json`) now starts with a `citation` block (source line, DOI, website, code, license, data source). Written by the new `scripts/stamp_citation.py` from `CITATION.cff`; the monthly refreshes run it, so it stays in place. Outside-data files and the locked forecast are not changed. No numbers changed.
+
 ## v1.7.2 — 2026-11-22
 
 - Misspelled "electric bike" notes (ELETRIC, ELECTRONIC, E- BIKE and similar) now count as e-bikes by the word rules. Found with a word audit (`validation/words/`); 43 of 44 such 2024-2025 notes were coded e-bike by the hospital. "Motorized bike" stays with the model (hospitals code it both ways).

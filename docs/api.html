@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEISS-AI · Data API</title>
+<script data-goatcounter="https://neiss-ai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta name="description" content="Open data links for NEISS-AI national e-bike injury estimates: JSON files you can load from Python, R, Excel or any website, with the citation inside every file.">
+<meta property="og:title" content="NEISS-AI: Data API">
+<meta property="og:description" content="Load NEISS-AI national e-bike injury estimates straight into Python, R, Excel or your own dashboard. Every file carries its citation.">
+<meta property="og:url" content="https://subash28kumar.github.io/neiss-ai/api.html">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f5f2; --surface:#fcfcfb; --surface-2:#f0efec; --border:#e2e0da; --grid:#e9e7e2;
+  --text:#0b0b0b; --text-2:#52514e; --text-3:#7a7974; --accent:#2a78d6; --accent-soft:#e6f0fc;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --ref:#8a8984;
+  --a1:#104281; --a2:#2a78d6; --a3:#86b6ef;
+  --band-op:.14; --code-bg:#f0efec; --warn:#8a5a00; --warn-bg:#fdf3dc;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#121211; --surface:#1a1a19; --surface-2:#232321; --border:#33332f; --grid:#2a2a27;
+    --text:#f0efec; --text-2:#c3c2b7; --text-3:#9a998f; --accent:#3987e5; --accent-soft:#16263b;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --ref:#8f8e88;
+    --a1:#9ec5f4; --a2:#3987e5; --a3:#184f95;
+    --band-op:.22; --code-bg:#232321; --warn:#f2c46b; --warn-bg:#2d2513;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#121211; --surface:#1a1a19; --surface-2:#232321; --border:#33332f; --grid:#2a2a27;
+  --text:#f0efec; --text-2:#c3c2b7; --text-3:#9a998f; --accent:#3987e5; --accent-soft:#16263b;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#008300; --s7:#9085e9; --ref:#8f8e88;
+  --a1:#9ec5f4; --a2:#3987e5; --a3:#184f95;
+  --band-op:.22; --code-bg:#232321; --warn:#f2c46b; --warn-bg:#2d2513;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 48px}
+a{color:var(--accent)}
+.kicker{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--text-3);margin:0 0 6px}
+h1{font-size:30px;line-height:1.2;margin:0 0 10px}
+h2{font-size:20px;margin:0 0 10px}
+.lede{font-size:18px;color:var(--text-2);margin:0 0 8px;max-width:68ch}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin:18px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:560px){.stats{grid-template-columns:1fr}}
+.stat{background:var(--surface-2);border-radius:10px;padding:14px}
+.stat b{display:block;font-size:26px;line-height:1.15}
+.stat span{font-size:14px;color:var(--text-2)}
+.quote{background:var(--surface-2);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0}
+ul{padding-left:20px;margin:6px 0} li{margin:4px 0}
+img{max-width:100%;height:auto;border-radius:8px;border:1px solid var(--border);background:#fff}
+.btn{display:inline-block;font-size:14px;font-weight:600;border-radius:8px;padding:8px 14px;border:1px solid var(--border);background:var(--surface);color:var(--text);text-decoration:none;margin:4px 6px 4px 0}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.small{font-size:13px;color:var(--text-3)}
+pre{white-space:pre-wrap;word-break:break-all;background:var(--code-bg);border:1px solid var(--border);border-radius:6px;padding:10px;font-size:13px;margin:8px 0}
+code{background:var(--code-bg);border-radius:4px;padding:1px 4px;font-size:.92em}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--surface-2)}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">NEISS-AI · data API</p>
+<h1>Use NEISS-AI data in your own tools</h1>
+<p class="lede">Every number on the website comes from a few open data files. You can load them straight into Python, R, Excel, a dashboard or a web page. No sign-up and no key are needed, and each file carries its own citation.</p>
+<p><a class="btn" href="./">Open the live tracker</a><a class="btn" href="press.html">For journalists</a></p>
+
+<section class="card">
+<h2>The data files</h2>
+<p>All files are JSON and are refreshed automatically when CPSC publishes a new year of NEISS data. They can be read from any website (cross-origin requests are allowed).</p>
+<table>
+<tr><th>File</th><th>What it holds</th></tr>
+<tr><td><a href="data.json"><code>data.json</code></a></td><td>National estimates with 95% confidence intervals: emergency visits by device and year (<code>by_device</code>), by age group (<code>by_age</code>), by month (<code>by_month</code>), regular e-bikes vs likely e-motos (<code>by_ebike_type</code>) and the share admitted to hospital (<code>hospitalized</code>).</td></tr>
+<tr><td><a href="data/state_estimates.json"><code>data/state_estimates.json</code></a></td><td>Expected state numbers: the national rate applied to each state's population and age mix. These are estimates, not counts from state hospitals.</td></tr>
+<tr><td><a href="data/forecast.json"><code>data/forecast.json</code></a></td><td>The national forecast, with its back-test on past years.</td></tr>
+<tr><td><a href="data/hazards/summary.json"><code>data/hazards/summary.json</code></a></td><td>Hazard Watch: products whose injuries rose clearly faster than all emergency visits in the latest year.</td></tr>
+<tr><td><a href="data/records.json"><code>data/records.json</code></a></td><td>The record-level file the website uses (about 5 MB): one entry per NEISS record with its survey weight, for your own re-analysis.</td></tr>
+<tr><td><a href="NEISS-AI_DataPack.xlsx"><code>NEISS-AI_DataPack.xlsx</code></a></td><td>The main national tables as one Excel file, with the citation on every sheet.</td></tr>
+</table>
+<p class="small">Each row in the estimate tables has <code>est</code> (the estimate), <code>lo</code> and <code>hi</code> (the 95% range), <code>n</code> (the number of NEISS records behind it) and <code>unstable</code> (true when CPSC's rule says the estimate rests on too few records).</p>
+<div class="warn"><b>E-scooters:</b> NEISS-AI's e-scooter totals do not match CPSC's published e-scooter figures, so please use CPSC's figures for e-scooter counts and trends. E-bike estimates for 2022–2024 match CPSC's published figures within 5%.</div>
+</section>
+
+<section class="card">
+<h2>Quick examples</h2>
+<p><b>Python</b></p>
+<pre>import json, urllib.request
+d = json.load(urllib.request.urlopen("https://subash28kumar.github.io/neiss-ai/data.json"))
+ebike = [r for r in d["by_device"] if r["device"] == "E-bike"]
+for r in ebike:
+    print(r["year"], r["est"], r["lo"], r["hi"])
+print(d["citation"]["text"])</pre>
+<p><b>R</b></p>
+<pre>library(jsonlite)
+d &lt;- fromJSON("https://subash28kumar.github.io/neiss-ai/data.json")
+subset(d$by_device, device == "E-bike")
+d$citation$text</pre>
+<p><b>Excel</b>: Data &gt; Get Data &gt; From Web, then paste <code>https://subash28kumar.github.io/neiss-ai/data.json</code>. Or download the <a href="NEISS-AI_DataPack.xlsx">Excel data pack</a>.</p>
+<p><b>Command line</b></p>
+<pre>curl -s https://subash28kumar.github.io/neiss-ai/data.json</pre>
+</section>
+
+<section class="card">
+<h2>The citation is inside every file</h2>
+<p>Each data file starts with a <code>citation</code> block, so the source travels with the numbers. Please show it wherever you use them:</p>
+<div class="quote">Source: NEISS-AI (Kumar, 2026), DOI 10.5281/zenodo.23306744</div>
+<p class="small">Full software citation: Kumar S. NEISS-AI: AI-assisted national injury estimates from NEISS emergency department narratives [software]. Zenodo; 2026. <a href="https://doi.org/10.5281/zenodo.23306744">https://doi.org/10.5281/zenodo.23306744</a>. NEISS-AI is an independent project, not affiliated with or endorsed by CPSC.</p>
+</section>
+
+<section class="card">
+<h2>Stay in touch</h2>
+<ul>
+<li><b>Get updates:</b> <a href="https://docs.google.com/forms/d/e/1FAIpQLSf89w13Auhd_B3DOoOQaraIuMT8ha4UMxaEI6Yd42d_F3gtGg/viewform" target="_blank" rel="noopener" data-goatcounter-click="api-updates-form">register for the data pack and update emails</a> when a new year of data comes out.</li>
+<li><b>Using the data?</b> <a href="mailto:nivi05subhash@gmail.com?subject=I%20used%20NEISS-AI">Tell me where</a>. I read every note and will only mention your work publicly if you say yes.</li>
+<li><b>Need something the files don't have</b>, such as a custom table by age, month or injury type? Email <a href="mailto:nivi05subhash@gmail.com?subject=NEISS-AI%20data%20API%20question">nivi05subhash@gmail.com</a>.</li>
+</ul>
+</section>
+</div>
+</body>
+</html>

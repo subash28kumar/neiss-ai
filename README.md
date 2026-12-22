@@ -142,6 +142,10 @@ python scripts/train_classifier.py --data-dir data --years 2024-2025
 
 NEISS counts emergency department visits, not riders or miles, so results are counts, not risk rates. Injuries treated elsewhere and deaths at the scene are not included. Helmet use is only what the story mentions. Early e-bike estimates rest on few records (2019-2020 by CPSC's rule; 2021 is also small). The hoverboard group also includes electric skateboards, one-wheels and Segways. The powered-scooter code may include some seated, moped-style scooters.
 
+## Data files (API)
+
+Every number on the website comes from open JSON files that anyone can load into Python, R, Excel or a web page, with no sign-up or key: `docs/data.json` (national estimates), `docs/data/state_estimates.json`, `docs/data/forecast.json`, `docs/data/hazards/summary.json` and `docs/data/records.json`. Each file starts with a `citation` block (written by `scripts/stamp_citation.py` from `CITATION.cff`), so the source travels with the numbers. Plain guide with examples: [Data API page](https://subash28kumar.github.io/neiss-ai/api.html).
+
 ## Cite
 
 If you use NEISS-AI, please cite the software (see `CITATION.cff` or "Cite this repository" on GitHub):

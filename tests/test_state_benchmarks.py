@@ -112,7 +112,7 @@ def test_state_pages_and_sitemap():
     pages = list((ROOT / "docs" / "states").glob("*.html"))
     assert len(pages) == 52  # 51 states + index
     sm = (ROOT / "docs" / "sitemap.xml").read_text()
-    assert sm.count("<loc>") == 54 and "states/massachusetts.html" in sm
+    assert sm.count("<loc>") == 55 and "states/massachusetts.html" in sm and "api.html" in sm
     S = json.loads((ROOT / "docs" / "data" / "state_estimates.json").read_text())
     ma = S["states"]["MA"]["e"]["E-bike"]["2025"][0]
     page = (ROOT / "docs" / "states" / "massachusetts.html").read_text()

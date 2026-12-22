@@ -1,4 +1,14 @@
 {
+ "citation": {
+  "text": "Source: NEISS-AI (Kumar, 2026), DOI 10.5281/zenodo.23306744",
+  "full": "Kumar S. NEISS-AI: AI-assisted national injury estimates from NEISS emergency department narratives. Version 1.7.2. 2026. doi:10.5281/zenodo.23306744",
+  "doi": "https://doi.org/10.5281/zenodo.23306744",
+  "url": "https://subash28kumar.github.io/neiss-ai/",
+  "code": "https://github.com/subash28kumar/neiss-ai",
+  "license": "MIT",
+  "data_source": "US Consumer Product Safety Commission, National Electronic Injury Surveillance System (NEISS)",
+  "note": "Please keep this source line with any numbers you share."
+ },
  "updated": "2026-11-22",
  "source": "CPSC NEISS annual files 2019-2025",
  "version": "1.7.2",

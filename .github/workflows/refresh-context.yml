@@ -57,6 +57,7 @@ jobs:
             python scripts/build_state_benchmarks.py
             python scripts/build_state_briefs.py || echo "briefs skipped"
           fi
+          python scripts/stamp_citation.py
           python scripts/build_dashboard.py
           python scripts/build_state_pages.py
 
